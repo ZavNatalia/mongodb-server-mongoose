@@ -5,7 +5,7 @@ const bodyParser = require('body-parser');
 const mongoose = require('mongoose');
 
 const errorController = require('./controllers/error');
-// const User = require('./models/user');
+const User = require('./models/user');
 
 const uri = process.env.MONGODB_URI;
 const PORT = process.env.PORT || 3005;
@@ -43,6 +43,18 @@ app.use(errorController.get404);
 async function start() {
   await mongoose.connect(uri,  { dbName: 'shop-mongoose' });
   console.log('MongoDB подключена');
+
+  let user = await User.findOne();
+  if (!user) {
+    user = await User.create({
+      name: 'Natalia',
+      email: 'ns@zav.me',
+      cart: {
+        items: []
+      }
+    });
+    console.log('Создан пользователь:', user.email);
+  }
 
   const server = app.listen(PORT, () =>
     console.log(`Сервер: http://localhost:${PORT}`)
