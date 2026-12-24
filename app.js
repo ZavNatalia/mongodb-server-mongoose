@@ -16,6 +16,7 @@ if (!uri) {
 }
 
 const app = express();
+app.locals.formatPrice = require('./util/format').formatPrice;
 
 app.set('view engine', 'ejs');
 app.set('views', 'views');
