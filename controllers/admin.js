@@ -18,7 +18,7 @@ exports.postAddProduct = (req, res, next) => {
             price: price,
             description: description,
             imageUrl: imageUrl,
-            userId: req.user._id
+            userId: req.user
         }
     );
     product
@@ -77,7 +77,7 @@ exports.postEditProduct = (req, res, next) => {
 exports.getProducts = (req, res, next) => {
     Product.find()
         // .select('title price -_id') // select title price, remove _id
-        // .populate('userId', 'name') // select username
+        // .populate('userId', 'name') // select username form the User (path userId)
         .then(products => {
             res.render('admin/products', {
                 prods: products,
